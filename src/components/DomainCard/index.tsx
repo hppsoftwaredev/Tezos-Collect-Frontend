@@ -15,6 +15,33 @@ const DomainCard = (props: {
   let { name, price, bookmarked, auctionEndsAt, cardType, cardHandler } = props;
   cardType = cardType || "DC_CART";
 
+  if (cardType === "DC_COMPACT") {
+    return (
+      <div className="flex p-3 bg-componentBg rounded-lg">
+        <div className="bg-tezDarkBg rounded-lg flex justify-center aspect-square">
+          <img src={tezosCollectLogo} className="w-3/5" />
+        </div>
+        <div className="flex flex-col justify-between flex-1 ml-4">
+          <div className="flex">
+            <span>{name}.tez</span>
+            <TbHeart
+              className={`size-2 ml-auto cursor-pointer duration-150 hover:stroke-tezGrSt mr-0.5 ${
+                bookmarked ? "stroke-tezGrSt fill-tezGrSt" : ""
+              }`}
+            />
+          </div>
+          <div className="flex">
+            <span>{name}.tez</span>
+            <TbHeart
+              className={`size-2 ml-auto cursor-pointer duration-150 hover:stroke-tezGrSt mr-0.5 ${
+                bookmarked ? "stroke-tezGrSt fill-tezGrSt" : ""
+              }`}
+            />
+          </div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="flex flex-col rounded-lg bg-componentBg p-5 pb-4">
       <div className="bg-tezDarkBg rounded-lg p-4 flex flex-col items-center">
@@ -24,10 +51,10 @@ const DomainCard = (props: {
           }`}
         />
         <img src={tezosCollectLogo} className="w-2/5" />
-        <span className="size-2 my-6">{name}</span>
+        <span className="size-2 my-6">{name}.tez</span>
       </div>
       <div className="flex items-center my-4">
-        <span className="font-semibold">{name}</span>
+        <span className="font-semibold">{name}.tez</span>
         {cardType === "DC_AUCTION" && auctionEndsAt && (
           <span className="ml-auto">
             {convertNum2DateString(
