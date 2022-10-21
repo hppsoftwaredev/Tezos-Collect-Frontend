@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { HiOutlineRefresh } from "react-icons/hi";
 import { FiSearch } from "react-icons/fi";
 import Pagination from "components/UI/Pagination";
